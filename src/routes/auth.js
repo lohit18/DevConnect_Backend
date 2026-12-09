@@ -24,6 +24,9 @@ authRouter.post("/signup", async (req, res) => {
         const token = await savedUser.getJWT();
 
         res.cookie("token", token, {
+            httpOnly: true,
+            secure:true,
+            sameSite: "None",
             expires: new Date(Date.now() + 8 * 3600000)
         });
         res.json({ message: "User Added Successfully ", data: savedUser });
@@ -48,6 +51,9 @@ authRouter.post("/login", async (req, res) => {
             const token = await user.getJWT();
 
             res.cookie("token", token, {
+                httpOnly: true,
+                secure: true,
+                sameSite: "None",
                 expires: new Date(Date.now() + 8 * 3600000)
             });
             res.send(user);
@@ -62,10 +68,12 @@ authRouter.post("/login", async (req, res) => {
 });
 
 authRouter.post("/logout", async (req, res) => {
-    res.cookie('token', null, {
-        expires: new Date(Date.now()),
+    res.clearCookie('token', {
+        httpOnly: true,
+        secure: true,
+        sameSite: "None"
     });
     res.send("Logout Successful");
 });
 
-module.exports = authRouter;
+module.exports = authRouter;    

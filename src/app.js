@@ -6,11 +6,14 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 
 const app = express();
+
+app.set("trust proxy", 1);
 // middlewares
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-    origin: "http://localhost:5173", //Whitelisting 
+    origin:[ "http://localhost:5173",  
+    process.env.FRONTEND_URL].filter(Boolean),
     credentials: true
 }));
 
@@ -26,11 +29,13 @@ app.use("/", profileRouter);
 app.use("/", requestRouter);
 app.use("/", userRouter);
 
+const PORT = process.env.PORT || 5000;
+
 connectDB()
     .then(() => {
         console.log("Database connected successfully");
-        app.listen(process.env.PORT, () => {
-            console.log('Running the server on port ' + process.env.PORT);
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log('Running the server on port ' + PORT);
         });
     })
     .catch((err) => {
