@@ -43,7 +43,7 @@ authRouter.post("/login", async (req, res) => {
             emailId: emailId.toLowerCase().trim()
         });
         if (!user) {
-            throw new Error(" Invalid Credentials");
+            throw new Error(" Invalid Credentials Please check your email and password");
         }
         const isPasswordValid = await user.validatePassword(password);
         if (isPasswordValid) {
@@ -59,11 +59,11 @@ authRouter.post("/login", async (req, res) => {
             res.send(user);
         }
         else {
-            throw new Error(" Invalid Credentials");
+            throw new Error(" Invalid Credentials Please check your email and password");
         }
 
     } catch (err) {
-        res.status(400).send("Error : " + err.message);
+        res.status(400).send(err.message);
     }
 });
 
