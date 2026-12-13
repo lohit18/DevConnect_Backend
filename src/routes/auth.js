@@ -31,7 +31,7 @@ authRouter.post("/signup", async (req, res) => {
         });
         res.json({ message: "User Added Successfully ", data: savedUser });
     } catch (err) {
-        res.status(400).send("ERROR: " + err.message);
+        res.status(400).send(err.message);
     }
 });
 
@@ -39,9 +39,20 @@ authRouter.post("/login", async (req, res) => {
     try {
         const { emailId, password } = req.body;
 
+         if (!emailId && !password) {
+            throw new Error("Email and password are required");
+        }
+        if (!emailId) {
+            throw new Error("Email is required");
+        }
+        if (!password) {
+            throw new Error("Password is required");
+        }
+
         const user = await User.findOne({
             emailId: emailId.toLowerCase().trim()
         });
+        
         if (!user) {
             throw new Error(" Invalid Credentials Please check your email and password");
         }
